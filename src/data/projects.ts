@@ -458,7 +458,7 @@ export const projects: Project[] = [
     status: "Draft",
     lastUpdated: "2026-05-17",
     assignee: ["Sebastian", "Dedra"],
-    statusNote: "Active edits — design & image updates in progress",
+    statusNote: "Active Edits",
     statusNoteVariant: "blue",
     assets: {
       sop: {
