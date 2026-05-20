@@ -363,13 +363,15 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "capabilities-decks-master",
-    projectName: "Capabilities Decks: Master Deck",
-    description: "Master capabilities deck — base version.",
+    id: "massif-dashboard",
+    projectName: "Massif Dashboard",
+    description: "Massif dashboard application and supporting materials.",
     owner: "Sales Team",
     status: "Draft",
-    lastUpdated: "2026-05-08",
-    assignee: ["Sebastian", "Dedra"],
+    lastUpdated: "2026-05-20",
+    assignee: "Sebastian",
+    statusNote: "Started",
+    statusNoteVariant: "blue",
     assets: {
       sop: {
         label: "SOP",
@@ -405,13 +407,15 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "capabilities-decks-master-mission",
-    projectName: "Capabilities Decks: Master Deck w/ Mission",
-    description: "Master capabilities deck with mission framing.",
+    id: "capabilities-decks-master",
+    projectName: "Capabilities Decks: Master Deck",
+    description: "Master capabilities deck — base version.",
     owner: "Sales Team",
     status: "Draft",
-    lastUpdated: "2026-05-08",
+    lastUpdated: "2026-05-20",
     assignee: ["Sebastian", "Dedra"],
+    statusNote: "Active edits",
+    statusNoteVariant: "blue",
     assets: {
       sop: {
         label: "SOP",
@@ -441,7 +445,7 @@ export const projects: Project[] = [
       publishedApplication: {
         label: "Published Application",
         description: "Published live experience",
-        url: "",
+        url: "https://envision-capabilites-services.vercel.app",
         downloadUrl: "",
       },
     },
