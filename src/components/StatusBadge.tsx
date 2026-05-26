@@ -5,6 +5,8 @@ const variants: Record<ProjectStatus, string> = {
     "bg-[var(--color-neutral-bg)] text-[var(--brand-charcoal)] ring-1 ring-inset ring-[var(--color-neutral-ring)]",
   "In Progress":
     "bg-[var(--color-warning-bg)] text-[#7a4a00] ring-1 ring-inset ring-[var(--color-warning-ring)]",
+  "In Production":
+    "bg-[rgba(140,71,153,0.10)] text-[var(--brand-violet)] ring-1 ring-inset ring-[rgba(140,71,153,0.32)]",
   Ready:
     "bg-[var(--color-success-bg)] text-[var(--brand-forest)] ring-1 ring-inset ring-[var(--color-success-ring)]",
   Published:
@@ -16,6 +18,7 @@ const variants: Record<ProjectStatus, string> = {
 const dotStyles: Record<ProjectStatus, { background: string }> = {
   Draft: { background: "var(--brand-charcoal)" },
   "In Progress": { background: "var(--brand-goldenrod)" },
+  "In Production": { background: "var(--brand-violet)" },
   Ready: { background: "var(--brand-green)" },
   Published: { background: "var(--brand-bright-blue)" },
   Presented: { background: "var(--brand-terracotta)" },
@@ -24,6 +27,7 @@ const dotStyles: Record<ProjectStatus, { background: string }> = {
 const statusGlyph: Record<ProjectStatus, string> = {
   Draft: "Status: draft",
   "In Progress": "Status: in progress",
+  "In Production": "Status: in production",
   Ready: "Status: ready",
   Published: "Status: published",
   Presented: "Status: presented",

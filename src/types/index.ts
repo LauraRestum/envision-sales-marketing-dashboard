@@ -1,4 +1,4 @@
-export type ProjectStatus = "Draft" | "In Progress" | "Ready" | "Published" | "Presented";
+export type ProjectStatus = "Draft" | "In Progress" | "In Production" | "Ready" | "Published" | "Presented";
 
 /**
  * Envision brand pillars (per brand book architecture).
