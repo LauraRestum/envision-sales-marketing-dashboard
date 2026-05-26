@@ -369,7 +369,7 @@ export const projects: Project[] = [
     description: "Massif dashboard application and supporting materials.",
     owner: "Sales Team",
     status: "In Production",
-    lastUpdated: "2026-05-20",
+    lastUpdated: "2026-05-26",
     assignee: "Sebastian",
     statusNote: "Deploying to Vercel, live today when connectivity resumes after travel",
     statusNoteVariant: "blue",
@@ -402,7 +402,7 @@ export const projects: Project[] = [
       publishedApplication: {
         label: "Published Application",
         description: "Published live experience",
-        url: "",
+        url: "https://massif-envision-portal.vercel.app",
         downloadUrl: "",
       },
     },
