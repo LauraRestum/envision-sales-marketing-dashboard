@@ -10,17 +10,25 @@ interface HeaderProps {
   onQueryChange: (q: string) => void;
 }
 
-function LogoMark() {
+function BrandLockup() {
   return (
-    <span
-      aria-hidden="true"
-      className="inline-flex h-7 w-7 items-center justify-center rounded-md"
-      style={{
-        background: "linear-gradient(135deg, #4A90A4 0%, #7CB342 100%)",
-      }}
-    >
-      <span className="text-[0.75rem] font-semibold text-white">E</span>
-    </span>
+    <div className="flex flex-col items-start leading-none">
+      <img
+        src="/brand/envision-logo-white.png"
+        alt="Envision"
+        className="block h-6 w-auto select-none sm:h-7"
+        draggable={false}
+      />
+      <span
+        className="mt-1.5 text-[0.55rem] font-semibold uppercase sm:text-[0.625rem]"
+        style={{
+          color: "var(--brand-green)",
+          letterSpacing: "0.22em",
+        }}
+      >
+        Innovation Commercial Solutions
+      </span>
+    </div>
   );
 }
 
@@ -46,17 +54,16 @@ export const Header = forwardRef<HTMLInputElement, HeaderProps>(function Header(
         style={{ background: "var(--brand-navy-deep)", color: "var(--color-text-on-dark)" }}
       >
         <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          {/* Logo + wordmark */}
-          <div className="flex items-center gap-2.5">
-            <LogoMark />
-            <div className="hidden flex-col leading-tight sm:flex">
-              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white/55">
-                Envision
-              </span>
-              <span className="text-[0.875rem] font-semibold text-white">
-                {appConfig.title}
-              </span>
-            </div>
+          {/* Brand lockup */}
+          <div className="flex items-center gap-3">
+            <BrandLockup />
+            <span
+              aria-hidden="true"
+              className="hidden h-8 w-px bg-white/15 sm:block"
+            />
+            <span className="hidden text-[0.875rem] font-semibold text-white sm:inline">
+              {appConfig.title}
+            </span>
           </div>
 
           {/* Search center */}
