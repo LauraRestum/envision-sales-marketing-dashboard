@@ -2,8 +2,6 @@
 
 import type { Project } from "@/types";
 
-const DELIVERED_STATUSES = new Set(["Presented", "Published"]);
-
 interface YtdStripProps {
   projects: readonly Project[];
 }
@@ -23,9 +21,7 @@ export function YtdStrip({ projects }: YtdStripProps) {
   const year = now.getFullYear();
   const monthIdx = now.getMonth(); // 0-based
 
-  const delivered = projects.filter(
-    (p) => DELIVERED_STATUSES.has(p.status) && p.lastUpdated.startsWith(`${year}`)
-  );
+  const ytd = projects.filter((p) => p.lastUpdated.startsWith(`${year}`));
 
   // Build month buckets Jan..current month
   const buckets: MonthBucket[] = [];
@@ -34,19 +30,19 @@ export function YtdStrip({ projects }: YtdStripProps) {
     buckets.push({
       key,
       label: monthLabel(i),
-      count: delivered.filter((p) => p.lastUpdated.startsWith(key)).length,
+      count: ytd.filter((p) => p.lastUpdated.startsWith(key)).length,
     });
   }
 
   const peak = Math.max(1, ...buckets.map((b) => b.count));
-  const total = delivered.length;
-  const presented = delivered.filter((p) => p.status === "Presented").length;
-  const published = delivered.filter((p) => p.status === "Published").length;
+  const total = ytd.length;
+  const presented = ytd.filter((p) => p.status === "Presented").length;
+  const published = ytd.filter((p) => p.status === "Published").length;
   const avgPerMonth = total / Math.max(1, buckets.length);
 
   return (
     <section
-      aria-label={`Deliverables year to date ${year}`}
+      aria-label={`Deliverables year to date ${year}, all statuses`}
       className="rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-sm)]"
     >
       <div className="grid gap-4 px-4 py-4 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-6 sm:px-5">
@@ -64,7 +60,7 @@ export function YtdStrip({ projects }: YtdStripProps) {
                 {total}
               </span>
               <span data-numeric="true" className="text-[0.75rem] font-semibold text-[var(--color-text-muted)]">
-                presented or published
+                total deliverables
               </span>
             </div>
             <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] font-semibold text-[var(--color-text-secondary)]">
@@ -122,9 +118,9 @@ export function YtdStrip({ projects }: YtdStripProps) {
                       ? "var(--brand-navy-soft)"
                       : "var(--color-border)",
                   }}
-                  title={`${b.label}: ${b.count} delivered`}
+                  title={`${b.label}: ${b.count} deliverables`}
                   role="img"
-                  aria-label={`${b.label}: ${b.count} delivered`}
+                  aria-label={`${b.label}: ${b.count} deliverables`}
                 />
                 <span className="text-[0.625rem] font-semibold uppercase tracking-[0.10em] text-[var(--color-text-muted)]">
                   {b.label}
