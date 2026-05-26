@@ -1,137 +1,117 @@
-import { appConfig } from "@/data/config";
+"use client";
+
+import { forwardRef } from "react";
 import { projects } from "@/data/projects";
+import { appConfig } from "@/data/config";
+import { SearchBar } from "./SearchBar";
 
-const PILLAR_DOTS: { label: string; color: string }[] = [
-  { label: "Employment", color: "var(--brand-blue)" },
-  { label: "Rehabilitation", color: "var(--brand-bright-blue)" },
-  { label: "Research", color: "var(--brand-green)" },
-  { label: "Outreach", color: "var(--brand-goldenrod)" },
-  { label: "Education", color: "var(--brand-violet)" },
-];
-
-function splitHeadline(title: string): { lead: string; tail: string } {
-  const words = title.trim().split(/\s+/);
-  if (words.length <= 1) return { lead: "", tail: title };
-  return { lead: words.slice(0, -1).join(" "), tail: words[words.length - 1] };
+interface HeaderProps {
+  query: string;
+  onQueryChange: (q: string) => void;
 }
 
-export function Header() {
+function LogoMark() {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex h-7 w-7 items-center justify-center rounded-md"
+      style={{
+        background: "linear-gradient(135deg, #4A90A4 0%, #7CB342 100%)",
+      }}
+    >
+      <span className="text-[0.75rem] font-semibold text-white">E</span>
+    </span>
+  );
+}
+
+function FilterIcon() {
+  return (
+    <svg className="h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+    </svg>
+  );
+}
+
+export const Header = forwardRef<HTMLInputElement, HeaderProps>(function Header(
+  { query, onQueryChange },
+  searchRef
+) {
   const activeCount = projects.filter((p) => !p.archived).length;
   const totalCount = projects.length;
-  const { lead, tail } = splitHeadline(appConfig.title);
 
   return (
     <header className="sticky top-0 z-30">
-      <div className="hero-dark hero-grid hero-orbs border-b border-[rgba(255,255,255,0.08)]">
-        <div className="accent-bar-animated" />
-
-        <div className="relative z-10 mx-auto w-full max-w-4xl px-4 pb-7 pt-7 sm:px-6 sm:pb-9 sm:pt-9 lg:px-8">
-          {/* Eyebrow row */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="spectrum-bar" aria-hidden="true" />
-              <p
-                data-on-color="true"
-                className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-white/85"
-              >
-                Envision &middot; Sales &amp; marketing
-              </p>
-            </div>
-
-            {/* Live projects chip */}
-            <div
-              className="hidden items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-md sm:inline-flex"
-              role="status"
-              aria-label={`${activeCount} live projects`}
-              data-on-color="true"
-            >
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span
-                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70"
-                  style={{ background: "var(--brand-green)" }}
-                />
-                <span
-                  className="relative inline-flex h-2 w-2 rounded-full"
-                  style={{
-                    background: "var(--brand-green)",
-                    boxShadow: "0 0 10px rgba(120, 190, 33, 0.9)",
-                  }}
-                />
+      <div
+        className="border-b border-white/5"
+        style={{ background: "var(--brand-navy-deep)", color: "var(--color-text-on-dark)" }}
+      >
+        <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+          {/* Logo + wordmark */}
+          <div className="flex items-center gap-2.5">
+            <LogoMark />
+            <div className="hidden flex-col leading-tight sm:flex">
+              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white/55">
+                Envision
               </span>
-              <span data-numeric="true" className="text-sm font-bold text-white">
-                {activeCount}
-              </span>
-              <span className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/80">
-                Live
-              </span>
-              <span aria-hidden="true" className="text-white/30">
-                /
-              </span>
-              <span data-numeric="true" className="text-xs font-semibold text-white/70">
-                {totalCount}
+              <span className="text-[0.875rem] font-semibold text-white">
+                {appConfig.title}
               </span>
             </div>
           </div>
 
-          {/* Display headline */}
-          <h1 className="mt-4 text-[2.25rem] font-extrabold leading-[1.02] tracking-[-0.04em] text-white sm:text-[2.75rem] lg:text-[3.25rem]">
-            {lead && <span className="text-white/95">{lead} </span>}
-            <span className="text-spectrum">{tail}</span>
-          </h1>
-
-          {/* Subhead */}
-          <p className="mt-3 max-w-2xl text-sm text-white/75 sm:text-base">
-            {appConfig.description}
-          </p>
-
-          {/* Pillar legend strip */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {PILLAR_DOTS.map((p) => (
-              <span
-                key={p.label}
-                className="inline-flex items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/70"
-              >
-                <span
-                  className="inline-block h-1.5 w-1.5 rounded-full"
-                  style={{
-                    background: p.color,
-                    boxShadow: `0 0 8px ${p.color}`,
-                  }}
-                  aria-hidden="true"
-                />
-                {p.label}
-              </span>
-            ))}
+          {/* Search center */}
+          <div className="mx-1 flex flex-1 justify-center">
+            <div className="w-full max-w-xl">
+              <SearchBar ref={searchRef} value={query} onChange={onQueryChange} variant="dark" />
+            </div>
           </div>
 
-          {/* Mobile live chip */}
-          <div className="mt-4 sm:hidden">
+          {/* Right controls */}
+          <div className="flex items-center gap-2">
             <div
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 backdrop-blur-md"
+              className="hidden items-center gap-2 rounded-md border border-white/15 bg-white/10 px-2.5 py-1.5 sm:inline-flex"
               role="status"
-              aria-label={`${activeCount} live projects`}
-              data-on-color="true"
+              aria-label={`${activeCount} active projects of ${totalCount} total`}
             >
-              <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                 <span
-                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70"
-                  style={{ background: "var(--brand-green)" }}
+                  className="absolute inline-flex h-full w-full rounded-full opacity-60"
+                  style={{ background: "var(--brand-green)", animation: "pulse-soft 1.8s ease-in-out infinite" }}
                 />
                 <span
-                  className="relative inline-flex h-2 w-2 rounded-full"
+                  className="relative inline-flex h-1.5 w-1.5 rounded-full"
                   style={{ background: "var(--brand-green)" }}
                 />
               </span>
-              <span data-numeric="true" className="text-sm font-bold text-white">
+              <span data-numeric="true" className="text-[0.75rem] font-semibold tabular-nums text-white">
                 {activeCount}
               </span>
-              <span className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-white/80">
-                Live projects
+              <span className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/65">
+                Active
               </span>
             </div>
+
+            <button
+              type="button"
+              data-on-color="true"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 text-[0.75rem] font-semibold text-white/85 transition-colors hover:bg-white/10 cursor-pointer"
+              aria-label="Open filters"
+            >
+              <FilterIcon />
+              <span className="hidden sm:inline">Filters</span>
+            </button>
+
+            <span
+              aria-label={`Signed in as ${appConfig.currentUser}`}
+              title={appConfig.currentUser}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[0.75rem] font-semibold text-white"
+              style={{ background: "var(--brand-blue)" }}
+            >
+              {appConfig.currentUser.charAt(0).toUpperCase()}
+            </span>
           </div>
         </div>
       </div>
     </header>
   );
-}
+});

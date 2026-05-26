@@ -14,4 +14,7 @@ export const appConfig = {
   /** Short supporting description shown below the title. */
   description:
     "Find presentation materials, briefs, and working assets for every project, all in one place.",
+
+  /** Current operator. Drives the "My Projects" saved view. */
+  currentUser: "Dedra",
 } as const;

@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import type { ProjectStatus } from "@/types";
 
 const statuses: Array<ProjectStatus | "All"> = [
@@ -12,31 +11,13 @@ const statuses: Array<ProjectStatus | "All"> = [
   "Presented",
 ];
 
-const activeBg: Record<ProjectStatus | "All", string> = {
-  All: "var(--gradient-primary-deep)",
-  Draft: "var(--brand-charcoal)",
-  "In Progress": "var(--brand-goldenrod)",
-  Ready: "var(--brand-green)",
-  Published: "var(--brand-bright-blue)",
-  Presented: "var(--brand-terracotta)",
-};
-
-const activeText: Record<ProjectStatus | "All", string> = {
-  All: "#ffffff",
-  Draft: "#ffffff",
-  "In Progress": "#3a2400",
-  Ready: "#0c2c0a",
-  Published: "var(--brand-navy)",
-  Presented: "#3a1604",
-};
-
-const dotBg: Record<ProjectStatus | "All", string> = {
-  All: "rgba(255,255,255,0.85)",
-  Draft: "var(--brand-charcoal)",
-  "In Progress": "var(--brand-goldenrod)",
-  Ready: "var(--brand-green)",
-  Published: "var(--brand-bright-blue)",
-  Presented: "var(--brand-terracotta)",
+const dotColor: Record<ProjectStatus | "All", string> = {
+  All: "var(--brand-navy)",
+  Draft: "var(--status-draft-bg)",
+  "In Progress": "var(--status-progress-bg)",
+  Ready: "var(--status-ready-bg)",
+  Published: "var(--status-published-bg)",
+  Presented: "var(--status-presented-bg)",
 };
 
 interface StatusFilterProps {
@@ -46,12 +27,9 @@ interface StatusFilterProps {
 
 export function StatusFilter({ active, onChange }: StatusFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by status">
+    <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by status">
       {statuses.map((s) => {
         const isActive = s === active;
-        const activeStyle: CSSProperties | undefined = isActive
-          ? { background: activeBg[s], color: activeText[s] }
-          : undefined;
         return (
           <button
             key={s}
@@ -59,17 +37,15 @@ export function StatusFilter({ active, onChange }: StatusFilterProps) {
             aria-selected={isActive}
             aria-label={`Filter by ${s}`}
             onClick={() => onChange(s)}
-            data-on-color={isActive ? "true" : undefined}
-            style={activeStyle}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.15em] transition-all duration-[var(--duration-base)] cursor-pointer ${
+            className={
               isActive
-                ? "shadow-[var(--shadow-md)]"
-                : "bg-[var(--color-surface)] text-[var(--color-text-secondary)] border border-[var(--color-border)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)] hover:-translate-y-px"
-            }`}
+                ? "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-text)] bg-[var(--color-text)] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.10em] text-white transition-colors duration-[var(--duration-base)] cursor-pointer"
+                : "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.10em] text-[var(--color-text-secondary)] transition-colors duration-[var(--duration-base)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)] cursor-pointer"
+            }
           >
             <span
               className="inline-block h-1.5 w-1.5 rounded-full"
-              style={{ background: dotBg[s] }}
+              style={{ background: isActive ? "#ffffff" : dotColor[s] }}
               aria-hidden="true"
             />
             {s}
