@@ -13,11 +13,10 @@ export const projects: Project[] = [
     projectName: "Phillips",
     description: "Presentation materials and working assets for the Phillips project.",
     owner: "Sales Team",
-    status: "Ready",
-    lastUpdated: "2026-05-08",
+    status: "Presented",
+    lastUpdated: "2026-05-26",
     assignee: "Dedra",
-    statusNote: "Ready for use",
-    statusNoteVariant: "green",
+    archived: true,
     assets: {
       sop: {
         label: "SOP",
@@ -414,10 +413,10 @@ export const projects: Project[] = [
     description: "Master capabilities deck — base version.",
     owner: "Sales Team",
     status: "Draft",
-    lastUpdated: "2026-05-20",
+    lastUpdated: "2026-05-26",
     assignee: ["Sebastian", "Dedra"],
-    statusNote: "Active edits",
-    statusNoteVariant: "blue",
+    statusNote: ["updating product photos", "Review Meeting - 5/28"],
+    statusNoteVariant: "purple",
     assets: {
       sop: {
         label: "SOP",
@@ -458,10 +457,10 @@ export const projects: Project[] = [
     description: "Wichita-tailored capabilities deck.",
     owner: "Sales Team",
     status: "Draft",
-    lastUpdated: "2026-05-17",
+    lastUpdated: "2026-05-26",
     assignee: ["Sebastian", "Dedra"],
-    statusNote: "Active edits — design & image updates in progress",
-    statusNoteVariant: "blue",
+    statusNote: "On Hold - Resources pivot to completing master deck first then update Wichita",
+    statusNoteVariant: "amber",
     assets: {
       sop: {
         label: "SOP",
@@ -502,8 +501,10 @@ export const projects: Project[] = [
     description: "Dallas-tailored capabilities deck.",
     owner: "Sales Team",
     status: "Draft",
-    lastUpdated: "2026-05-08",
+    lastUpdated: "2026-05-26",
     assignee: ["Sebastian", "Dedra"],
+    statusNote: "On Hold - Will be available when master deck is complete",
+    statusNoteVariant: "amber",
     assets: {
       sop: {
         label: "SOP",
