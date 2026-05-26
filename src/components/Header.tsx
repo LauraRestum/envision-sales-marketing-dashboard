@@ -16,17 +16,18 @@ function BrandLockup() {
       <img
         src="/brand/envision-logo-white.png"
         alt="Envision"
-        className="block h-6 w-auto select-none sm:h-7"
+        className="block h-7 w-auto select-none sm:h-8"
         draggable={false}
       />
       <span
-        className="mt-1.5 text-[0.55rem] font-semibold uppercase sm:text-[0.625rem]"
+        className="mt-2 text-[0.7rem] font-bold uppercase sm:text-[0.75rem]"
         style={{
           color: "var(--brand-green)",
-          letterSpacing: "0.22em",
+          letterSpacing: "0.2em",
+          textShadow: "0 0 1px rgba(124, 179, 66, 0.35)",
         }}
       >
-        Innovation Commercial Solutions
+        Innovation Business Solutions
       </span>
     </div>
   );
