@@ -37,35 +37,50 @@ interface KpiTileProps {
 
 const TONE_STYLES: Record<
   KpiTileProps["tone"],
-  { bar: string; activeBg: string; ringColor: string; textColor: string; dot: string }
+  {
+    edge: string;
+    activeBg: string;
+    glow: string;
+    textColor: string;
+    dot: string;
+    halo: string;
+  }
 > = {
   primary: {
-    bar: "var(--gradient-primary-deep)",
-    activeBg: "rgba(0, 48, 135, 0.06)",
-    ringColor: "rgba(0, 48, 135, 0.40)",
+    edge: "linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 50%, var(--brand-bright-blue) 100%)",
+    activeBg:
+      "linear-gradient(135deg, rgba(0,48,135,0.10) 0%, rgba(65,182,230,0.10) 100%), rgba(255,255,255,0.92)",
+    glow: "0 12px 36px -10px rgba(0, 48, 135, 0.45)",
     textColor: "var(--brand-blue)",
     dot: "var(--brand-blue)",
+    halo: "rgba(0, 48, 135, 0.55)",
   },
   emerald: {
-    bar: "linear-gradient(135deg, var(--brand-green) 0%, var(--brand-bright-blue) 100%)",
-    activeBg: "rgba(120, 190, 33, 0.10)",
-    ringColor: "rgba(120, 190, 33, 0.55)",
+    edge: "linear-gradient(135deg, var(--brand-forest) 0%, var(--brand-green) 55%, var(--brand-bright-blue) 100%)",
+    activeBg:
+      "linear-gradient(135deg, rgba(120,190,33,0.14) 0%, rgba(65,182,230,0.10) 100%), rgba(255,255,255,0.92)",
+    glow: "0 12px 36px -10px rgba(120, 190, 33, 0.45)",
     textColor: "var(--brand-forest)",
     dot: "var(--brand-green)",
+    halo: "rgba(120, 190, 33, 0.6)",
   },
   amber: {
-    bar: "linear-gradient(135deg, var(--brand-goldenrod) 0%, var(--brand-terracotta) 100%)",
-    activeBg: "rgba(255, 184, 28, 0.14)",
-    ringColor: "rgba(255, 184, 28, 0.65)",
+    edge: "linear-gradient(135deg, var(--brand-goldenrod) 0%, var(--brand-terracotta) 100%)",
+    activeBg:
+      "linear-gradient(135deg, rgba(255,184,28,0.18) 0%, rgba(234,115,61,0.10) 100%), rgba(255,255,255,0.92)",
+    glow: "0 12px 36px -10px rgba(255, 184, 28, 0.55)",
     textColor: "#7a4a00",
     dot: "var(--brand-goldenrod)",
+    halo: "rgba(255, 184, 28, 0.75)",
   },
   violet: {
-    bar: "linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-bright-blue) 100%)",
-    activeBg: "rgba(140, 71, 153, 0.08)",
-    ringColor: "rgba(140, 71, 153, 0.45)",
+    edge: "linear-gradient(135deg, var(--brand-violet) 0%, var(--brand-bright-blue) 100%)",
+    activeBg:
+      "linear-gradient(135deg, rgba(140,71,153,0.12) 0%, rgba(65,182,230,0.08) 100%), rgba(255,255,255,0.92)",
+    glow: "0 12px 36px -10px rgba(140, 71, 153, 0.50)",
     textColor: "var(--brand-violet)",
     dot: "var(--brand-violet)",
+    halo: "rgba(140, 71, 153, 0.55)",
   },
 };
 
@@ -77,40 +92,39 @@ function KpiTile({ label, value, total, tone, active, onClick, ariaLabel }: KpiT
       onClick={onClick}
       aria-label={ariaLabel}
       aria-pressed={active}
-      className="group relative overflow-hidden rounded-[var(--radius-lg)] border px-3.5 py-3 text-left shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] cursor-pointer"
-      style={{
-        background: active ? t.activeBg : "var(--color-surface)",
-        borderColor: active ? "transparent" : "var(--color-border)",
-        boxShadow: active
-          ? `inset 0 0 0 2px ${t.ringColor}, var(--shadow-sm)`
-          : "var(--shadow-sm)",
-      }}
+      data-active={active ? "true" : "false"}
+      className="kpi-neon group relative overflow-hidden px-4 py-3.5 text-left cursor-pointer"
+      style={
+        {
+          "--kpi-edge": t.edge,
+          "--kpi-active-bg": t.activeBg,
+          "--kpi-glow": t.glow,
+        } as React.CSSProperties
+      }
     >
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-0.5"
-        style={{ background: t.bar }}
-      />
-      <div className="flex items-center gap-1.5">
+      <div className="relative z-[1] flex items-center gap-1.5">
         <span
-          className="inline-block h-1.5 w-1.5 rounded-full"
-          style={{ background: t.dot }}
+          className="inline-block h-2 w-2 rounded-full"
+          style={{
+            background: t.dot,
+            boxShadow: `0 0 10px ${t.halo}`,
+          }}
           aria-hidden="true"
         />
-        <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-[var(--color-text-secondary)]">
+        <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[var(--color-text-secondary)]">
           {label}
         </p>
       </div>
-      <div className="mt-1.5 flex items-baseline gap-1.5">
+      <div className="relative z-[1] mt-2 flex items-baseline gap-1.5">
         <span
           data-numeric="true"
-          className="text-2xl font-bold leading-none"
-          style={{ color: active ? t.textColor : "var(--color-text)" }}
+          className="text-3xl font-extrabold leading-none tracking-tight"
+          style={{ color: t.textColor }}
         >
           {value}
         </span>
         {typeof total === "number" && (
-          <span data-numeric="true" className="text-xs font-medium text-[var(--color-text-muted)]">
+          <span data-numeric="true" className="text-xs font-semibold text-[var(--color-text-muted)]">
             / {total}
           </span>
         )}
@@ -170,11 +184,17 @@ export function Dashboard() {
   };
 
   return (
-    <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+    <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      {/* ── Section eyebrow: pipeline ───────────────────────── */}
+      <div className="mb-3 flex items-center gap-2.5 animate-rise-in">
+        <span className="spectrum-bar" aria-hidden="true" />
+        <p className="eyebrow">Pipeline at a glance</p>
+      </div>
+
       {/* ── KPI insight strip ────────────────────────────────── */}
       <section
         aria-label="Project pipeline overview"
-        className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3 animate-rise-in"
+        className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-3.5 animate-rise-in"
       >
         <KpiTile
           label="Active"
@@ -213,6 +233,14 @@ export function Dashboard() {
         />
       </section>
 
+      <hr className="spectrum-divider mb-6" aria-hidden="true" />
+
+      {/* ── Section eyebrow: projects ───────────────────────── */}
+      <div className="mb-3 flex items-center gap-2.5">
+        <span className="spectrum-bar" aria-hidden="true" />
+        <p className="eyebrow">Projects</p>
+      </div>
+
       {/* ── Toolbar ─────────────────────────────────────────── */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex-1 max-w-md">
@@ -222,7 +250,7 @@ export function Dashboard() {
         <button
           type="button"
           onClick={() => setSortBy((s) => (s === "updated" ? "name" : "updated"))}
-          className="inline-flex items-center gap-1.5 self-start rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)] cursor-pointer"
+          className="inline-flex items-center gap-1.5 self-start rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[var(--color-text-secondary)] shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)] cursor-pointer"
           aria-label={`Sort by ${sortBy === "updated" ? "name" : "last updated"}`}
         >
           <SortIcon />
