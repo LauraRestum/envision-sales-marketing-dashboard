@@ -20,6 +20,7 @@ interface PipelineStripProps {
     draft: number;
     inProgress: number;
     ready: number;
+    inProduction: number;
     presented: number;
     archived: number;
   };
@@ -48,6 +49,7 @@ export function PipelineStrip({ active, onChange, total, counts }: PipelineStrip
     { key: "Draft", label: "Draft", count: counts.draft, accent: "var(--status-draft-bg)" },
     { key: "In Progress", label: "In Progress", count: counts.inProgress, accent: "var(--status-progress-bg)" },
     { key: "Ready", label: "Ready", count: counts.ready, accent: "var(--status-ready-bg)" },
+    { key: "In Production", label: "In Production", count: counts.inProduction, accent: "var(--status-production-bg)" },
     { key: "Presented", label: "Presented", count: counts.presented, accent: "var(--status-presented-bg)" },
     { key: "Archived", label: "Archived", count: counts.archived, accent: "var(--brand-slate)" },
   ];

@@ -75,6 +75,10 @@
   --status-presented-bg-soft: rgba(74, 144, 164, 0.14);
   --status-presented-text-soft: #1E5563;
 
+  --status-production-bg: #2C6C7F;       /* brand blue (deep), "live & iterating" */
+  --status-production-bg-soft: rgba(44, 108, 127, 0.14);
+  --status-production-text-soft: #1E5563;
+
   --status-published-bg: #003087;        /* brand navy */
   --status-published-bg-soft: rgba(0, 48, 135, 0.10);
   --status-published-text-soft: #002855;

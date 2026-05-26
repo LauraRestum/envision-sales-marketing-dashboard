@@ -100,6 +100,7 @@ export function Dashboard() {
       draft: active.filter((p) => p.status === "Draft").length,
       inProgress: active.filter((p) => p.status === "In Progress").length,
       ready: active.filter((p) => p.status === "Ready").length,
+      inProduction: active.filter((p) => p.status === "In Production").length,
       presented: active.filter((p) => p.status === "Presented").length,
       archived: visible.filter((p) => p.archived).length,
     };
