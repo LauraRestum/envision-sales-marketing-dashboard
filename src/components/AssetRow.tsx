@@ -92,7 +92,7 @@ export function AssetRow({ asset, projectName }: AssetRowProps) {
                 onClick={() => setViewerOpen(true)}
                 aria-label={`View ${asset.label} for ${projectName}`}
                 data-on-color="true"
-                className="btn-brand inline-flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-3 py-1.5 text-xs text-white shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:bg-[var(--color-primary-hover)] hover:-translate-y-px hover:shadow-[var(--shadow-md)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--color-primary)] px-3 py-1.5 text-xs font-semibold text-white shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:bg-[var(--color-primary-hover)] hover:-translate-y-px hover:shadow-[var(--shadow-md)] cursor-pointer"
               >
                 <EyeIcon />
                 View
@@ -105,7 +105,7 @@ export function AssetRow({ asset, projectName }: AssetRowProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open ${asset.label} for ${projectName} in a new tab`}
-                className="btn-brand inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-primary)] bg-[var(--color-primary-light)] px-3 py-1.5 text-xs text-[var(--color-primary)] shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:-translate-y-px hover:shadow-[var(--shadow-md)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-primary)] bg-[var(--color-primary-light)] px-3 py-1.5 text-xs font-semibold text-[var(--color-primary)] shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:-translate-y-px hover:shadow-[var(--shadow-md)] cursor-pointer"
               >
                 <ExternalLinkIcon />
                 Open
@@ -117,7 +117,7 @@ export function AssetRow({ asset, projectName }: AssetRowProps) {
                 href={asset.downloadUrl}
                 download
                 aria-label={`Download ${asset.label} for ${projectName}`}
-                className="btn-brand inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs text-[var(--color-text-secondary)] shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)] hover:-translate-y-px hover:shadow-[var(--shadow-md)] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text)] hover:-translate-y-px hover:shadow-[var(--shadow-md)] cursor-pointer"
               >
                 <DownloadIcon />
                 Download
@@ -128,12 +128,7 @@ export function AssetRow({ asset, projectName }: AssetRowProps) {
               <a
                 href={buildMailtoHref(projectName, asset.url)}
                 aria-label={`Email feedback about ${asset.label} for ${projectName}`}
-                className="btn-brand inline-flex items-center gap-1.5 rounded-[var(--radius-md)] px-3 py-1.5 text-xs shadow-[var(--shadow-sm)] transition-all duration-[var(--duration-base)] hover:-translate-y-px hover:shadow-[var(--shadow-md)] cursor-pointer"
-                style={{
-                  background: "var(--color-warning-bg)",
-                  color: "#7a4a00",
-                  boxShadow: "inset 0 0 0 1px var(--color-warning-ring), var(--shadow-sm)",
-                }}
+                className="inline-flex items-center gap-1.5 rounded-[var(--radius-md)] border border-[var(--brand-blue)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--brand-blue-deep)] shadow-[var(--shadow-xs)] transition-all duration-[var(--duration-base)] hover:bg-[var(--color-surface-tinted)] cursor-pointer"
               >
                 <MailIcon />
                 Give feedback

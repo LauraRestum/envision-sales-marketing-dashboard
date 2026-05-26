@@ -1,164 +1,169 @@
 @import "tailwindcss";
 
 /* ─── Design Tokens ─────────────────────────────────────────────
-   Envision brand book (brand-guidelines-nine.vercel.app).
-   Palette is non-negotiable: only the named brand hexes appear.
-   Typography: Montserrat (web) per brand book.
+   Envision Sales Command Center.
+   Brand palette: navy #003087, blue #4A90A4, green #7CB342.
+   Typography: Montserrat. Weight contrast does the hierarchy work.
    ────────────────────────────────────────────────────────────── */
 
 :root {
-  /* ── Brand palette (exact hexes) ── */
-  --brand-blue: #003087;
-  --brand-green: #78be21;
-  --brand-navy: #002855;
-  --brand-bright-blue: #41b6e6;
-  --brand-forest: #00491e;
-  --brand-goldenrod: #ffb81c;
-  --brand-terracotta: #ea733d;
-  --brand-violet: #8c4799;
-  --brand-charcoal: #53565a;
-  --brand-gray: #d9d9d6;
+  /* ── Brand core (Envision canonical) ── */
+  --brand-navy: #003087;          /* Envision Blue / "navy" */
+  --brand-blue: #4A90A4;
+  --brand-green: #7CB342;
 
-  /* ── Primary (brand blue) ── */
-  --color-primary: var(--brand-blue);
-  --color-primary-hover: var(--brand-navy);
-  --color-primary-light: #e6ecf6;
-  --color-primary-ring: rgba(0, 48, 135, 0.18);
+  /* ── Brand supporting tones (greens, blues, greys only) ── */
+  --brand-navy-deep: #002855;     /* Envision Navy (deeper) */
+  --brand-navy-soft: #2E5BA6;
+  --brand-blue-soft: #6FA9BC;
+  --brand-blue-deep: #2C6C7F;
+  --brand-green-soft: #94C963;
+  --brand-green-deep: #3D6817;
 
-  /* ── Accents ── */
-  --color-accent: var(--brand-goldenrod);
-  --color-accent-warm: var(--brand-terracotta);
-  --color-accent-violet: var(--brand-violet);
-  --color-accent-bright: var(--brand-bright-blue);
+  --brand-slate-100: #F1F5F9;
+  --brand-slate-200: #E2E8F0;
+  --brand-slate-300: #CBD5E1;
+  --brand-slate-400: #94A3B8;
+  --brand-slate-500: #64748B;
+  --brand-slate-600: #475569;
+  --brand-slate-700: #334155;
+  --brand-slate-800: #1E293B;
+  --brand-slate: var(--brand-slate-600);
+
+  /* ── Legacy brand-name aliases (kept so existing components keep working) ── */
+  --brand-bright-blue: var(--brand-blue);
+  --brand-forest: var(--brand-green-deep);
+  --brand-charcoal: var(--brand-slate);
+  --brand-gray: var(--brand-slate-300);
+
+  /* ── Primary (navy) ── */
+  --color-primary: var(--brand-navy);
+  --color-primary-hover: var(--brand-navy-deep);
+  --color-primary-light: rgba(0, 48, 135, 0.08);
+  --color-primary-ring: rgba(0, 48, 135, 0.20);
 
   /* ── Surfaces ── */
-  --color-bg: #f6f6f4;
-  --color-bg-elevated: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-tinted: #eeeeec;
-  --color-border: #e3e3df;
-  --color-border-hover: var(--brand-gray);
-  --color-border-strong: #b9b9b6;
+  --color-bg: #F6F8FB;
+  --color-bg-elevated: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-tinted: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-hover: #CBD5E1;
+  --color-border-strong: #94A3B8;
 
-  /* ── Text (charcoal-derived) ── */
-  --color-text: #1a1c1f;
-  --color-text-secondary: var(--brand-charcoal);
-  --color-text-muted: #8a8d92;
+  /* ── Text ── */
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+  --color-text-on-dark: #F8FAFC;
+  --color-text-on-dark-muted: rgba(248, 250, 252, 0.65);
 
-  /* ── Semantic status (mapped to brand colors) ── */
-  --color-success: var(--brand-green);
-  --color-success-bg: #eff8e0;
-  --color-success-ring: #c5e58a;
+  /* ── Semantic status (greens / blues / greys only — filled, white text) ── */
+  --status-draft-bg: #94A3B8;            /* slate-400 */
+  --status-draft-bg-soft: rgba(148, 163, 184, 0.16);
+  --status-draft-text-soft: #475569;
 
-  --color-info: var(--brand-bright-blue);
-  --color-info-bg: #e0f3fb;
-  --color-info-ring: #a3dcf2;
+  --status-progress-bg: #334155;         /* slate-700, "actively working" */
+  --status-progress-bg-soft: rgba(51, 65, 85, 0.12);
+  --status-progress-text-soft: #1E293B;
 
-  --color-warning: var(--brand-goldenrod);
-  --color-warning-bg: #fff4d6;
-  --color-warning-ring: #ffd87a;
+  --status-ready-bg: #7CB342;            /* brand green */
+  --status-ready-bg-soft: rgba(124, 179, 66, 0.16);
+  --status-ready-text-soft: #3D6817;
 
-  --color-danger: var(--brand-terracotta);
-  --color-danger-bg: #fbe6da;
-  --color-danger-ring: #f3b894;
+  --status-presented-bg: #4A90A4;        /* brand blue */
+  --status-presented-bg-soft: rgba(74, 144, 164, 0.14);
+  --status-presented-text-soft: #1E5563;
 
-  --color-neutral: var(--brand-charcoal);
-  --color-neutral-bg: #ececea;
-  --color-neutral-ring: var(--brand-gray);
-
-  /* ── Gradients (brand colors only) ── */
-  --gradient-primary: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-bright-blue) 100%);
-  --gradient-primary-deep: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
-  --gradient-thrive: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-bright-blue) 100%);
-  --gradient-warm: linear-gradient(135deg, var(--brand-goldenrod) 0%, var(--brand-terracotta) 100%);
-  --gradient-spectrum: linear-gradient(
-    90deg,
-    var(--brand-blue) 0%,
-    var(--brand-bright-blue) 25%,
-    var(--brand-green) 50%,
-    var(--brand-goldenrod) 75%,
-    var(--brand-terracotta) 100%
-  );
-
-  /* ── Pillar colors (brand architecture) ── */
-  --pillar-employment: var(--brand-blue);
-  --pillar-outreach: var(--brand-goldenrod);
-  --pillar-rehabilitation: var(--brand-bright-blue);
-  --pillar-education: var(--brand-violet);
-  --pillar-research: var(--brand-green);
+  --status-published-bg: #003087;        /* brand navy */
+  --status-published-bg-soft: rgba(0, 48, 135, 0.10);
+  --status-published-text-soft: #002855;
 
   /* ── Radii ── */
+  --radius-xs: 0.25rem;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
 
-  /* ── Shadows (neutral, brand-aligned) ── */
-  --shadow-sm: 0 1px 2px 0 rgb(0 40 85 / 0.05);
-  --shadow-md: 0 4px 12px -2px rgb(0 40 85 / 0.08), 0 2px 4px -2px rgb(0 40 85 / 0.05);
-  --shadow-lg: 0 12px 28px -8px rgb(0 40 85 / 0.12), 0 4px 10px -4px rgb(0 40 85 / 0.06);
-  --shadow-glow-primary: 0 8px 24px -6px rgba(0, 48, 135, 0.32);
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 1px 0 rgb(15 23 42 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 16px 36px -10px rgb(15 23 42 / 0.18), 0 4px 10px -4px rgb(15 23 42 / 0.06);
+  --shadow-xl: 0 24px 60px -12px rgb(15 23 42 / 0.30), 0 8px 20px -6px rgb(15 23 42 / 0.10);
 
   /* ── Timing ── */
-  --duration-fast: 150ms;
-  --duration-base: 220ms;
-  --duration-slow: 320ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 280ms;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ─── Base ─────────────────────────────────────────────────── */
 
-body {
+html, body {
   background: var(--color-bg);
-  background-image:
-    radial-gradient(900px 500px at 0% -10%, rgba(0, 48, 135, 0.06), transparent 60%),
-    radial-gradient(900px 500px at 100% -5%, rgba(65, 182, 230, 0.07), transparent 60%);
-  background-attachment: fixed;
   color: var(--color-text);
+}
+
+body {
   font-family: var(--font-sans);
-  font-feature-settings: "kern", "liga";
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-feature-settings: "kern", "liga", "tnum";
+  letter-spacing: -0.005em;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Brand body: 140-160% leading, 0 to -0.02em tracking */
 p, li {
-  line-height: 1.5;
-  letter-spacing: 0;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
-/* Brand headlines: bold/black, title case, 110% leading, -0.045em tracking */
-h1, h2, h3, h4 {
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
-h1 { letter-spacing: -0.045em; }
+h1 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
 
-/* Brand buttons: bold, uppercase, 0.25em tracking */
-.btn-brand {
-  text-transform: uppercase;
-  letter-spacing: 0.25em;
-  font-weight: 700;
-  line-height: 1.05;
+/* Form controls and code-style elements all use Montserrat */
+input, textarea, select, button, optgroup, kbd, code, pre, samp, tt {
+  font-family: var(--font-sans);
 }
 
-/* Numeric / metric elements */
-.font-mono,
-[data-numeric="true"] {
-  font-family: var(--font-mono);
+kbd {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* Numeric / metric elements: Montserrat with tabular figures */
+[data-numeric="true"], .font-mono {
+  font-family: var(--font-sans);
   font-feature-settings: "tnum", "ss01";
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
 
-/* ─── Skip-to-content link (a11y) ───────────────────────────── */
+/* Uppercase label utility */
+.label {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+/* ─── Skip link ────────────────────────────────────────────── */
 
 .skip-link {
   position: absolute;
@@ -166,12 +171,12 @@ h1 { letter-spacing: -0.045em; }
   top: 0.75rem;
   z-index: 100;
   padding: 0.625rem 1rem;
-  background: var(--color-primary);
+  background: var(--brand-navy);
   color: #ffffff;
   border-radius: var(--radius-md);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.10em;
   font-size: 0.75rem;
   transform: translateY(-200%);
   transition: transform var(--duration-base) var(--ease-out-soft);
@@ -179,42 +184,24 @@ h1 { letter-spacing: -0.045em; }
 .skip-link:focus,
 .skip-link:focus-visible {
   transform: translateY(0);
-  outline: 2px solid var(--brand-goldenrod);
+  outline: 2px solid var(--brand-blue);
   outline-offset: 2px;
 }
 
-/* ─── Glass surface utility ─────────────────────────────────── */
-
-.glass {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-}
-
-/* ─── Brand accent bar (spectrum gradient) ──────────────────── */
-
-.accent-bar {
-  height: 3px;
-  background: var(--gradient-spectrum);
-  border-radius: 999px;
-}
-
-/* ─── Focus ring utility ────────────────────────────────────── */
+/* ─── Focus rings ──────────────────────────────────────────── */
 
 *:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--brand-blue);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
 
-/* High-contrast focus on dark / colored backgrounds */
 [data-on-color="true"]:focus-visible {
-  outline: 2px solid var(--brand-goldenrod);
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
-/* sr-only for accessible-only labels */
+/* sr-only */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -227,73 +214,70 @@ h1 { letter-spacing: -0.045em; }
   border: 0;
 }
 
-/* ─── Scrollbar polish (Webkit) ─────────────────────────────── */
+/* ─── Scrollbar polish ─────────────────────────────────────── */
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
   background: var(--color-border);
-  border-radius: 3px;
+  border-radius: 4px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-border-hover);
+::-webkit-scrollbar-thumb:hover { background: var(--color-border-hover); }
+
+/* ─── Status pill (filled, white text) ─────────────────────── */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-/* ─── Status note glow animations (brand colors) ────────────── */
-
-@keyframes glow-blue {
-  0%, 100% { box-shadow: 0 0 4px 1px rgba(0, 48, 135, 0.45); }
-  50%      { box-shadow: 0 0 10px 3px rgba(0, 48, 135, 0.85); }
-}
-.animate-glow-blue {
-  animation: glow-blue 1.5s ease-in-out infinite;
-}
-
-@keyframes blink-blue {
-  0%, 100% { background-color: #e6ecf6; color: var(--brand-blue); }
-  50%      { background-color: var(--brand-blue); color: #ffffff; }
-}
-.animate-blink-blue {
-  animation: blink-blue 1.5s ease-in-out infinite;
-}
-
-@keyframes glow-violet {
-  0%, 100% { box-shadow: 0 0 4px 1px rgba(140, 71, 153, 0.45); }
-  50%      { box-shadow: 0 0 10px 3px rgba(140, 71, 153, 0.85); }
-}
-.animate-glow-purple {
-  animation: glow-violet 1.5s ease-in-out infinite;
-}
-
-@keyframes glow-green {
-  0%, 100% { box-shadow: 0 0 4px 1px rgba(120, 190, 33, 0.45); }
-  50%      { box-shadow: 0 0 10px 3px rgba(120, 190, 33, 0.85); }
-}
-.animate-glow-emerald {
-  animation: glow-green 1.5s ease-in-out infinite;
-}
-
-/* ─── Soft entrance ─────────────────────────────────────────── */
+/* ─── Soft entrance ────────────────────────────────────────── */
 
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 .animate-rise-in {
-  animation: rise-in 320ms var(--ease-out-soft) both;
+  animation: rise-in 280ms var(--ease-out-soft) both;
 }
 
-/* ─── Reduced motion ────────────────────────────────────────── */
+@keyframes drawer-slide-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.animate-drawer-in {
+  animation: drawer-slide-in 260ms var(--ease-out-soft) both;
+}
+
+@keyframes overlay-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-overlay-in {
+  animation: overlay-fade-in 200ms ease-out both;
+}
+
+/* ─── Pulse-dot (live indicator) ───────────────────────────── */
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(1.35); }
+}
+
+/* ─── Reduced motion ───────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
