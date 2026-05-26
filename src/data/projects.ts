@@ -372,7 +372,7 @@ export const projects: Project[] = [
     status: "Draft",
     lastUpdated: "2026-05-20",
     assignee: "Sebastian",
-    statusNote: "Started",
+    statusNote: "Deploying to Vercel, live today when connectivity resumes after travel",
     statusNoteVariant: "blue",
     assets: {
       sop: {
