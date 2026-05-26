@@ -6,6 +6,7 @@ import { projects } from "@/data/projects";
 import { appConfig } from "@/data/config";
 import { Header } from "./Header";
 import { PipelineStrip, type PipelineFilter } from "./PipelineStrip";
+import { YtdStrip } from "./YtdStrip";
 import { SavedViews, type SavedView } from "./SavedViews";
 import { StatusFilter } from "./StatusFilter";
 import { ProjectCard } from "./ProjectCard";
@@ -150,8 +151,13 @@ export function Dashboard() {
         id="main-content"
         className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8"
       >
-        {/* Pipeline metrics strip */}
+        {/* Year-to-date deliverables */}
         <div className="animate-rise-in">
+          <YtdStrip projects={projects} />
+        </div>
+
+        {/* Pipeline metrics strip */}
+        <div className="mt-5 animate-rise-in">
           <PipelineStrip
             active={pipelineFilter}
             onChange={setPipelineFilter}

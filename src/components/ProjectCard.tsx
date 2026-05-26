@@ -26,7 +26,7 @@ function formatRelative(iso: string): string {
 }
 
 const AVATAR_COLORS = [
-  { bg: "#1B365D", fg: "#FFFFFF" },
+  { bg: "#003087", fg: "#FFFFFF" },
   { bg: "#4A90A4", fg: "#FFFFFF" },
   { bg: "#7CB342", fg: "#FFFFFF" },
   { bg: "#334155", fg: "#FFFFFF" },

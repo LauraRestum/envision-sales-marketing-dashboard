@@ -4,11 +4,11 @@
  */
 
 const PALETTE: { bg: string; fg: string }[] = [
-  { bg: "linear-gradient(135deg, #1B365D 0%, #2E4A75 100%)", fg: "#F8FAFC" },
+  { bg: "linear-gradient(135deg, #003087 0%, #2E5BA6 100%)", fg: "#F8FAFC" },
   { bg: "linear-gradient(135deg, #4A90A4 0%, #6FA9BC 100%)", fg: "#FFFFFF" },
   { bg: "linear-gradient(135deg, #3D6817 0%, #7CB342 100%)", fg: "#FFFFFF" },
   { bg: "linear-gradient(135deg, #334155 0%, #64748B 100%)", fg: "#F8FAFC" },
-  { bg: "linear-gradient(135deg, #11233F 0%, #1B365D 100%)", fg: "#F8FAFC" },
+  { bg: "linear-gradient(135deg, #002855 0%, #003087 100%)", fg: "#F8FAFC" },
   { bg: "linear-gradient(135deg, #2C6C7F 0%, #4A90A4 100%)", fg: "#FFFFFF" },
   { bg: "linear-gradient(135deg, #475569 0%, #94A3B8 100%)", fg: "#F8FAFC" },
 ];

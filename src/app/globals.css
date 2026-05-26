@@ -2,19 +2,19 @@
 
 /* ─── Design Tokens ─────────────────────────────────────────────
    Envision Sales Command Center.
-   Brand palette: navy #1B365D, blue #4A90A4, green #7CB342.
+   Brand palette: navy #003087, blue #4A90A4, green #7CB342.
    Typography: Montserrat. Weight contrast does the hierarchy work.
    ────────────────────────────────────────────────────────────── */
 
 :root {
-  /* ── Brand core (spec) ── */
-  --brand-navy: #1B365D;
+  /* ── Brand core (Envision canonical) ── */
+  --brand-navy: #003087;          /* Envision Blue / "navy" */
   --brand-blue: #4A90A4;
   --brand-green: #7CB342;
 
   /* ── Brand supporting tones (greens, blues, greys only) ── */
-  --brand-navy-deep: #11233F;
-  --brand-navy-soft: #2E4A75;
+  --brand-navy-deep: #002855;     /* Envision Navy (deeper) */
+  --brand-navy-soft: #2E5BA6;
   --brand-blue-soft: #6FA9BC;
   --brand-blue-deep: #2C6C7F;
   --brand-green-soft: #94C963;
@@ -39,8 +39,8 @@
   /* ── Primary (navy) ── */
   --color-primary: var(--brand-navy);
   --color-primary-hover: var(--brand-navy-deep);
-  --color-primary-light: rgba(27, 54, 93, 0.08);
-  --color-primary-ring: rgba(27, 54, 93, 0.20);
+  --color-primary-light: rgba(0, 48, 135, 0.08);
+  --color-primary-ring: rgba(0, 48, 135, 0.20);
 
   /* ── Surfaces ── */
   --color-bg: #F6F8FB;
@@ -75,9 +75,9 @@
   --status-presented-bg-soft: rgba(74, 144, 164, 0.14);
   --status-presented-text-soft: #1E5563;
 
-  --status-published-bg: #1B365D;        /* brand navy */
-  --status-published-bg-soft: rgba(27, 54, 93, 0.10);
-  --status-published-text-soft: #1B365D;
+  --status-published-bg: #003087;        /* brand navy */
+  --status-published-bg-soft: rgba(0, 48, 135, 0.10);
+  --status-published-text-soft: #002855;
 
   /* ── Radii ── */
   --radius-xs: 0.25rem;
@@ -135,6 +135,16 @@ h1, h2, h3, h4, h5 {
   line-height: 1.15;
 }
 h1 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+
+/* Form controls and code-style elements all use Montserrat */
+input, textarea, select, button, optgroup, kbd, code, pre, samp, tt {
+  font-family: var(--font-sans);
+}
+
+kbd {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
 
 /* Numeric / metric elements: Montserrat with tabular figures */
 [data-numeric="true"], .font-mono {
