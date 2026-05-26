@@ -26,7 +26,7 @@ function BrandLockup() {
           letterSpacing: "0.22em",
         }}
       >
-        Innovation Commercial Solutions
+        Innovation Business Solutions
       </span>
     </div>
   );
