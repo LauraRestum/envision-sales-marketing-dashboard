@@ -55,6 +55,32 @@ function Avatar({ name, size = "sm" }: { name: string; size?: "xs" | "sm" }) {
   );
 }
 
+const NOTE_VARIANTS: Record<NonNullable<Project["statusNoteVariant"]>, { bg: string; color: string; dot: string }> = {
+  amber:  { bg: "rgba(180, 83, 9, 0.10)",  color: "#92400E", dot: "#B45309" },
+  blue:   { bg: "var(--status-presented-bg-soft)", color: "var(--status-presented-text-soft)", dot: "var(--status-presented-bg)" },
+  purple: { bg: "rgba(109, 40, 217, 0.10)", color: "#5B21B6", dot: "#7C3AED" },
+  green:  { bg: "var(--status-ready-bg-soft)", color: "var(--status-ready-text-soft)", dot: "var(--status-ready-bg)" },
+};
+
+function StatusNoteChip({
+  label,
+  variant = "blue",
+}: {
+  label: string;
+  variant?: NonNullable<Project["statusNoteVariant"]>;
+}) {
+  const v = NOTE_VARIANTS[variant];
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[0.6875rem] font-semibold"
+      style={{ background: v.bg, color: v.color }}
+    >
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: v.dot }} />
+      {label}
+    </span>
+  );
+}
+
 function AssetChip({ label, available }: { label: string; available: boolean }) {
   return (
     <span
@@ -100,6 +126,12 @@ export function ProjectCard({
     ? [project.assignee]
     : [];
 
+  const statusNotes = project.statusNote
+    ? Array.isArray(project.statusNote)
+      ? project.statusNote
+      : [project.statusNote]
+    : [];
+
   const assets = [
     { label: "SOP", available: Boolean(project.assets.sop.url || project.assets.sop.downloadUrl) },
     { label: "Internal", available: Boolean(project.assets.internalBrief.url || project.assets.internalBrief.downloadUrl) },
@@ -136,6 +168,13 @@ export function ProjectCard({
           <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-[var(--color-text-secondary)]">
             {project.description}
           </p>
+        )}
+        {statusNotes.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1">
+            {statusNotes.map((note, i) => (
+              <StatusNoteChip key={i} label={note} variant={project.statusNoteVariant} />
+            ))}
+          </div>
         )}
       </div>
 

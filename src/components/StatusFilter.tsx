@@ -7,6 +7,7 @@ const statuses: Array<ProjectStatus | "All"> = [
   "Draft",
   "In Progress",
   "Ready",
+  "In Production",
   "Published",
   "Presented",
 ];
@@ -16,6 +17,7 @@ const dotColor: Record<ProjectStatus | "All", string> = {
   Draft: "var(--status-draft-bg)",
   "In Progress": "var(--status-progress-bg)",
   Ready: "var(--status-ready-bg)",
+  "In Production": "var(--status-production-bg)",
   Published: "var(--status-published-bg)",
   Presented: "var(--status-presented-bg)",
 };
