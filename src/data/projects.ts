@@ -14,7 +14,7 @@ export const projects: Project[] = [
     description: "Presentation materials and working assets for the Phillips project.",
     owner: "Sales Team",
     status: "Presented",
-    lastUpdated: "2026-05-26",
+    lastUpdated: "2026-06-15",
     assignee: "Dedra",
     archived: true,
     assets: {
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     description: "Presentation materials and working assets for the Streamlight project.",
     owner: "Sales Team",
     status: "Presented",
-    lastUpdated: "2026-04-10",
+    lastUpdated: "2026-06-15",
     archived: true,
     assets: {
       sop: {
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     description: "Presentation materials and working assets for the APS project.",
     owner: "Sales Team",
     status: "Presented",
-    lastUpdated: "2026-04-08",
+    lastUpdated: "2026-06-15",
     archived: true,
     assets: {
       sop: {
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     description: "Presentation materials and working assets for the Lange presentation.",
     owner: "Sales Team",
     status: "Presented",
-    lastUpdated: "2026-04-22",
+    lastUpdated: "2026-06-15",
     archived: true,
     assets: {
       sop: {
@@ -183,7 +183,7 @@ export const projects: Project[] = [
     description: "Materials and working assets for the Lange one-on-one meeting.",
     owner: "Sales Team",
     status: "Presented",
-    lastUpdated: "2026-04-22",
+    lastUpdated: "2026-06-15",
     archived: true,
     assets: {
       sop: {
@@ -225,7 +225,7 @@ export const projects: Project[] = [
     description: "Presentation materials and working assets for the Under Armour project.",
     owner: "Sales Team",
     status: "Presented",
-    lastUpdated: "2026-04-09",
+    lastUpdated: "2026-06-15",
     archived: true,
     assets: {
       sop: {
@@ -267,7 +267,7 @@ export const projects: Project[] = [
     description: "Presentation materials and working assets for the Genesis Health Club project.",
     owner: "Sales Team",
     status: "Ready",
-    lastUpdated: "2026-04-29",
+    lastUpdated: "2026-06-15",
     archived: true,
     assignee: "Rob",
     statusNote: "Awaiting next steps",
@@ -312,7 +312,7 @@ export const projects: Project[] = [
     description: "Presentation materials and working assets for the H2F project.",
     owner: "Sales Team",
     status: "Ready",
-    lastUpdated: "2026-05-07",
+    lastUpdated: "2026-06-15",
     archived: true,
     assignee: "Kathy",
     statusNote: ["Cards sent to print", "Live page: final state"],
@@ -369,7 +369,7 @@ export const projects: Project[] = [
     description: "Massif dashboard application and supporting materials.",
     owner: "Sales Team",
     status: "In Production",
-    lastUpdated: "2026-05-26",
+    lastUpdated: "2026-06-15",
     assignee: "Sebastian",
     statusNote: "Deploying to Vercel, live today when connectivity resumes after travel",
     statusNoteVariant: "blue",
@@ -413,7 +413,7 @@ export const projects: Project[] = [
     description: "Master capabilities deck — base version.",
     owner: "Sales Team",
     status: "In Production",
-    lastUpdated: "2026-05-26",
+    lastUpdated: "2026-06-15",
     assignee: ["Sebastian", "Dedra"],
     statusNote: ["updating product photos", "Review Meeting - 5/28"],
     statusNoteVariant: "purple",
@@ -457,9 +457,9 @@ export const projects: Project[] = [
     description: "Wichita-tailored capabilities deck.",
     owner: "Sales Team",
     status: "Draft",
-    lastUpdated: "2026-05-26",
+    lastUpdated: "2026-06-15",
     assignee: ["Sebastian", "Dedra"],
-    statusNote: "On Hold - Resources pivot to completing master deck first then update Wichita",
+    statusNote: "On hold until master complete",
     statusNoteVariant: "amber",
     assets: {
       sop: {
@@ -501,9 +501,9 @@ export const projects: Project[] = [
     description: "Dallas-tailored capabilities deck.",
     owner: "Sales Team",
     status: "Draft",
-    lastUpdated: "2026-05-26",
+    lastUpdated: "2026-06-15",
     assignee: ["Sebastian", "Dedra"],
-    statusNote: "On Hold - Will be available when master deck is complete",
+    statusNote: "On hold until master complete",
     statusNoteVariant: "amber",
     assets: {
       sop: {
@@ -545,7 +545,7 @@ export const projects: Project[] = [
     description: "Presentation materials and working assets for the Steris project.",
     owner: "Sales Team",
     status: "Presented",
-    lastUpdated: "2026-05-01",
+    lastUpdated: "2026-06-15",
     archived: true,
     assets: {
       sop: {
@@ -577,6 +577,48 @@ export const projects: Project[] = [
         label: "Published Application",
         description: "Published live experience",
         url: "https://envision-steris.vercel.app",
+        downloadUrl: "",
+      },
+    },
+  },
+  {
+    id: "bosch",
+    projectName: "Bosch",
+    description: "Presentation materials and working assets for the Bosch project.",
+    owner: "Sales Team",
+    status: "Draft",
+    lastUpdated: "2026-06-15",
+    assignee: "Sebastian",
+    assets: {
+      sop: {
+        label: "SOP",
+        description: "Standard operating procedure",
+        url: "",
+        downloadUrl: "",
+      },
+      internalBrief: {
+        label: "Internal Brief",
+        description: "Internal strategy and context brief",
+        url: "",
+        downloadUrl: "",
+      },
+      externalBrief: {
+        label: "External Brief",
+        description: "Client-facing brief",
+        url: "",
+        downloadUrl: "",
+      },
+      draftedHtml: {
+        label: "Drafted HTML",
+        description: "Draft HTML presentation",
+        url: "",
+        downloadUrl: "",
+        feedbackEnabled: true,
+      },
+      publishedApplication: {
+        label: "Published Application",
+        description: "Published live experience",
+        url: "",
         downloadUrl: "",
       },
     },
