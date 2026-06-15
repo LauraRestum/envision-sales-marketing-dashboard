@@ -618,7 +618,7 @@ export const projects: Project[] = [
       publishedApplication: {
         label: "Published Application",
         description: "Published live experience",
-        url: "",
+        url: "https://bosch-envision.vercel.app",
         downloadUrl: "",
       },
     },
