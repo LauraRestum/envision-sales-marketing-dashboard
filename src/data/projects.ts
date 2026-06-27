@@ -623,4 +623,46 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    id: "clearview-energy",
+    projectName: "Clearview Energy",
+    description: "Presentation materials and working assets for the Clearview Energy project.",
+    owner: "Sales Team",
+    status: "Draft",
+    lastUpdated: "2026-06-27",
+    assignee: ["Sebastian", "Rob", "Andy"],
+    assets: {
+      sop: {
+        label: "SOP",
+        description: "Standard operating procedure",
+        url: "",
+        downloadUrl: "",
+      },
+      internalBrief: {
+        label: "Internal Brief",
+        description: "Internal strategy and context brief",
+        url: "",
+        downloadUrl: "",
+      },
+      externalBrief: {
+        label: "External Brief",
+        description: "Client-facing brief",
+        url: "",
+        downloadUrl: "",
+      },
+      draftedHtml: {
+        label: "Drafted HTML",
+        description: "Draft HTML presentation",
+        url: "",
+        downloadUrl: "",
+        feedbackEnabled: true,
+      },
+      publishedApplication: {
+        label: "Published Application",
+        description: "Published live experience",
+        url: "",
+        downloadUrl: "",
+      },
+    },
+  },
 ];
