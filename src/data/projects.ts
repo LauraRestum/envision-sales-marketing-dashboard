@@ -373,6 +373,7 @@ export const projects: Project[] = [
     assignee: "Sebastian",
     statusNote: "Deploying to Vercel, live today when connectivity resumes after travel",
     statusNoteVariant: "blue",
+    lifecycle: "Ongoing",
     assets: {
       sop: {
         label: "SOP",
@@ -409,14 +410,16 @@ export const projects: Project[] = [
   },
   {
     id: "capabilities-decks-master",
-    projectName: "Capabilities Decks: Master Deck",
-    description: "Master capabilities deck — base version.",
+    projectName: "Master Deck",
+    description: "Master capabilities & services deck — base version all locations branch from.",
     owner: "Sales Team",
     status: "In Production",
     lastUpdated: "2026-06-15",
     assignee: ["Sebastian", "Dedra"],
     statusNote: ["updating product photos", "Review Meeting - 5/28"],
     statusNoteVariant: "purple",
+    folder: "Capabilities & Services",
+    lifecycle: "Active / In Progress",
     assets: {
       sop: {
         label: "SOP",
@@ -453,14 +456,16 @@ export const projects: Project[] = [
   },
   {
     id: "capabilities-decks-wichita",
-    projectName: "Capabilities Decks: Wichita",
-    description: "Wichita-tailored capabilities deck.",
+    projectName: "Wichita",
+    description: "Wichita-tailored capabilities & services deck.",
     owner: "Sales Team",
     status: "Draft",
     lastUpdated: "2026-06-15",
     assignee: ["Sebastian", "Dedra"],
     statusNote: "On hold until master complete",
     statusNoteVariant: "amber",
+    folder: "Capabilities & Services",
+    lifecycle: "Ongoing",
     assets: {
       sop: {
         label: "SOP",
@@ -497,14 +502,16 @@ export const projects: Project[] = [
   },
   {
     id: "capabilities-decks-dallas",
-    projectName: "Capabilities Decks: Dallas",
-    description: "Dallas-tailored capabilities deck.",
+    projectName: "Dallas",
+    description: "Dallas-tailored capabilities & services deck.",
     owner: "Sales Team",
     status: "Draft",
     lastUpdated: "2026-06-15",
     assignee: ["Sebastian", "Dedra"],
     statusNote: "On hold until master complete",
     statusNoteVariant: "amber",
+    folder: "Capabilities & Services",
+    lifecycle: "Ongoing",
     assets: {
       sop: {
         label: "SOP",
@@ -589,6 +596,7 @@ export const projects: Project[] = [
     status: "Draft",
     lastUpdated: "2026-06-15",
     assignee: "Sebastian",
+    lifecycle: "Active / In Progress",
     assets: {
       sop: {
         label: "SOP",
