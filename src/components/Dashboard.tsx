@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Project, ProjectStatus } from "@/types";
+import type { Lifecycle, Project, ProjectStatus } from "@/types";
 import { projects } from "@/data/projects";
 import { appConfig } from "@/data/config";
 import { Header } from "./Header";
@@ -10,8 +10,31 @@ import { YtdStrip } from "./YtdStrip";
 import { SavedViews, type SavedView } from "./SavedViews";
 import { StatusFilter } from "./StatusFilter";
 import { ProjectCard } from "./ProjectCard";
+import { FolderCard } from "./FolderCard";
 import { ArchivedTable } from "./ArchivedTable";
 import { DetailDrawer } from "./DetailDrawer";
+
+/** Fixed display order of the active-board lifecycle subsections. */
+const LIFECYCLE_ORDER: Lifecycle[] = ["Active / In Progress", "Ongoing", "Completed"];
+
+/** Resolve a project's lifecycle bucket, falling back to its status. */
+function lifecycleOf(p: Project): Lifecycle {
+  if (p.lifecycle) return p.lifecycle;
+  switch (p.status) {
+    case "Published":
+    case "Presented":
+      return "Completed";
+    case "Ready":
+      return "Ongoing";
+    default:
+      return "Active / In Progress";
+  }
+}
+
+/** A renderable unit on the active board: a single project or a folder of projects. */
+type Unit =
+  | { kind: "project"; key: string; project: Project }
+  | { kind: "folder"; key: string; name: string; projects: Project[] };
 
 function quarterStart(date: Date): Date {
   const q = Math.floor(date.getMonth() / 3);
@@ -144,6 +167,49 @@ export function Dashboard() {
     };
   }, [query, savedView, pipelineFilter, statusFilter]);
 
+  // Group the active projects into folders + standalone units, then bucket
+  // those units into the lifecycle subsections shown on the board.
+  const lifecycleBuckets = useMemo(() => {
+    const sourceIndex = new Map(projects.map((p, i) => [p.id, i]));
+    const folderMembers = new Map<string, Project[]>();
+    const units: Unit[] = [];
+
+    // Preserve first-appearance order; a folder occupies one slot.
+    for (const p of active) {
+      if (p.folder) {
+        if (!folderMembers.has(p.folder)) {
+          folderMembers.set(p.folder, []);
+          units.push({ kind: "folder", key: `folder:${p.folder}`, name: p.folder, projects: [] });
+        }
+        folderMembers.get(p.folder)!.push(p);
+      } else {
+        units.push({ kind: "project", key: p.id, project: p });
+      }
+    }
+
+    // Folder members render in source order (e.g. Master → Wichita → Dallas).
+    for (const u of units) {
+      if (u.kind === "folder") {
+        u.projects = folderMembers
+          .get(u.name)!
+          .slice()
+          .sort((a, b) => (sourceIndex.get(a.id) ?? 0) - (sourceIndex.get(b.id) ?? 0));
+      }
+    }
+
+    const buckets: Record<Lifecycle, Unit[]> = {
+      "Active / In Progress": [],
+      Ongoing: [],
+      Completed: [],
+    };
+    for (const u of units) {
+      // A folder inherits the lifecycle of its primary (first) member.
+      const lc = u.kind === "folder" ? lifecycleOf(u.projects[0]) : lifecycleOf(u.project);
+      buckets[lc].push(u);
+    }
+    return buckets;
+  }, [active]);
+
   return (
     <>
       <Header ref={searchRef} query={query} onQueryChange={setQuery} />
@@ -191,17 +257,63 @@ export function Dashboard() {
           </div>
 
           {active.length > 0 ? (
-            <ul
-              role="list"
-              aria-label="Active projects"
-              className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
-            >
-              {active.map((project) => (
-                <li key={project.id}>
-                  <ProjectCard project={project} onOpen={setOpenProject} />
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col gap-8">
+              {LIFECYCLE_ORDER.map((lc) => {
+                const unitsForStage = lifecycleBuckets[lc];
+                const folders = unitsForStage.filter(
+                  (u): u is Extract<Unit, { kind: "folder" }> => u.kind === "folder"
+                );
+                const standalone = unitsForStage.filter(
+                  (u): u is Extract<Unit, { kind: "project" }> => u.kind === "project"
+                );
+                const stageCount =
+                  folders.reduce((n, f) => n + f.projects.length, 0) + standalone.length;
+
+                return (
+                  <section key={lc} aria-label={lc}>
+                    <div className="mb-3 flex items-center gap-2">
+                      <h3 className="label text-[var(--color-text-secondary)]">{lc}</h3>
+                      <span
+                        data-numeric="true"
+                        className="rounded-full bg-[var(--color-surface-tinted)] px-2 py-0.5 text-[0.6875rem] font-semibold tabular-nums text-[var(--color-text-secondary)]"
+                      >
+                        {stageCount}
+                      </span>
+                    </div>
+
+                    {unitsForStage.length === 0 ? (
+                      <p className="rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-5 text-[0.8125rem] text-[var(--color-text-muted)]">
+                        Nothing in this stage right now.
+                      </p>
+                    ) : (
+                      <div className="flex flex-col gap-4">
+                        {folders.map((f) => (
+                          <FolderCard
+                            key={f.key}
+                            name={f.name}
+                            projects={f.projects}
+                            onOpen={setOpenProject}
+                          />
+                        ))}
+                        {standalone.length > 0 && (
+                          <ul
+                            role="list"
+                            aria-label={`${lc} projects`}
+                            className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+                          >
+                            {standalone.map((u) => (
+                              <li key={u.key}>
+                                <ProjectCard project={u.project} onOpen={setOpenProject} />
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
           ) : (
             <div
               className="flex flex-col items-center justify-center rounded-[var(--radius-xl)] border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] py-14 text-center"
